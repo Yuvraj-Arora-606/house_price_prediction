@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Price Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">H</span>
+      <span>HOMESCAPE<span class="brand-dot">.</span></span>
+    </a>
+    <span class="top-note"><span class="status-dot"></span> ML-powered price estimation</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> SMART PROPERTY ESTIMATION</div>
+        <h1>Find the value<br>of your <em>next home.</em></h1>
+        <p>Enter a few details about the property. Choose a machine learning model and get an estimated house price in seconds.</p>
+        <div class="hero-points">
+          <span><b>03</b> prediction models</span>
+          <span class="point-separator"></span>
+          <span><b>12</b> property features</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="art-label">PROPERTY<br>INSIGHTS <span>↗</span></div>
+        <div class="house house-back"></div>
+        <div class="house house-front">
+          <div class="roof"></div><div class="wall">
+            <div class="window window-one"></div><div class="window window-two"></div>
+            <div class="door"></div>
+          </div>
+        </div>
+        <div class="plant plant-one">✳</div><div class="plant plant-two">✳</div>
+        <div class="art-caption">A clearer way to estimate.</div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow dark-eyebrow">PROPERTY DETAILS</div>
+          <h2>Tell us about the house</h2>
+          <p>Fill in the property information below to generate a prediction.</p>
+        </div>
+        <div class="step-tag"><span>01</span> DETAILS</div>
+      </div>
+
+      <form id="prediction-form">
+        <div class="form-layout">
+          <div class="form-main">
+            <div class="form-section">
+              <div class="form-section-title"><span class="section-icon">⌂</span><div><h3>Basic information</h3><p>Size and layout of the property</p></div></div>
+              <div class="fields-grid">
+                <label class="field"><span>Area <small>(sq. ft.)</small></span><input type="number" name="area" min="1" max="100000" placeholder="e.g. 5000" required></label>
+                <label class="field"><span>Bedrooms</span><input type="number" name="bedrooms" min="1" max="20" placeholder="e.g. 3" required></label>
+                <label class="field"><span>Bathrooms</span><input type="number" name="bathrooms" min="1" max="20" placeholder="e.g. 2" required></label>
+                <label class="field"><span>Stories</span><input type="number" name="stories" min="1" max="10" placeholder="e.g. 2" required></label>
+                <label class="field"><span>Parking spaces</span><input type="number" name="parking" min="0" max="10" placeholder="e.g. 1" required></label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title"><span class="section-icon">✧</span><div><h3>Property facilities</h3><p>Select the facilities available in the house</p></div></div>
+              <div class="fields-grid">
+                <label class="field"><span>Main road access</span><select name="mainroad" required><option value="yes">Yes</option><option value="no">No</option></select></label>
+                <label class="field"><span>Guest room</span><select name="guestroom" required><option value="yes">Yes</option><option value="no">No</option></select></label>
+                <label class="field"><span>Basement</span><select name="basement" required><option value="yes">Yes</option><option value="no">No</option></select></label>
+                <label class="field"><span>Hot water heating</span><select name="hotwaterheating" required><option value="yes">Yes</option><option value="no">No</option></select></label>
+                <label class="field"><span>Air conditioning</span><select name="airconditioning" required><option value="yes">Yes</option><option value="no">No</option></select></label>
+                <label class="field"><span>Preferred area</span><select name="prefarea" required><option value="yes">Yes</option><option value="no">No</option></select></label>
+                <label class="field"><span>Furnishing status</span><select name="furnishingstatus" required><option value="furnished">Furnished</option><option value="semi-furnished">Semi-furnished</option><option value="unfurnished">Unfurnished</option></select></label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="model-panel">
+            <div class="model-panel-top"><span class="model-icon">⌘</span><span class="live-label"><i></i> READY</span></div>
+            <h3>Choose your model</h3>
+            <p>Switch between the three trained models to see how their estimates differ.</p>
+            <label class="field model-select"><span>Prediction model</span>
+              <select name="model" id="model-select">
+                <option value="Linear Regression">Linear Regression</option>
+                <option value="Decision Tree">Decision Tree</option>
+                <option value="KNN">K-Nearest Neighbors (KNN)</option>
+              </select>
+            </label>
+            <div class="model-explain" id="model-explain">Estimates price using relationships between property features and known prices.</div>
+            <button type="submit" class="predict-button" id="predict-button"><span>Predict house price</span><b>↗</b></button>
+            <p class="privacy-note">Your details are used only to calculate this estimate.</p>
+          </aside>
+        </div>
+      </form>
+
+      <section class="result-card" id="result-card" hidden>
+        <div class="result-left">
+          <div class="eyebrow dark-eyebrow">PREDICTION RESULT</div>
+          <h2>Your estimated house price</h2>
+          <div class="price" id="price-result">—</div>
+          <p id="result-model">Model: —</p>
+        </div>
+        <div class="result-symbol">₹</div>
+        <div class="result-foot">This is a machine learning estimate based on the dataset, not an official property valuation.</div>
+      </section>
+      <div class="error-message" id="error-message" role="alert" hidden></div>
+    </section>
+
+    <section class="performance">
+      <div class="section-heading performance-heading">
+        <div><div class="eyebrow dark-eyebrow">MODEL PERFORMANCE</div><h2>Models at a glance</h2><p>Evaluation scores on the held-out test data (20% of the dataset).</p></div>
+        <span class="test-badge">TEST SET · 20%</span>
+      </div>
+      <div class="metrics-grid">
+        {% for name, values in metrics.items() %}
+        <article class="metric-card">
+          <div class="metric-card-head"><h3>{{ name }}</h3><span class="metric-dot"></span></div>
+          <div class="metric-row"><span>MAE</span><b>{{ "{:,.0f}".format(values["MAE"]) }}</b></div>
+          <div class="metric-row"><span>RMSE</span><b>{{ "{:,.0f}".format(values["RMSE"]) }}</b></div>
+          <div class="metric-row"><span>R² Score</span><b>{{ "%.3f"|format(values["R2"]) }}</b></div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="metrics-note">Lower MAE and RMSE are better. An R² score closer to 1 generally indicates a better fit. Scores are dataset-dependent.</p>
+    </section>
+  </main>
+
+  <footer><span>HOMESCAPE<span class="brand-dot">.</span></span><span>House Price Prediction · Machine Learning Project</span></footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
