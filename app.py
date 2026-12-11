@@ -3,16 +3,55 @@ import pandas as pd
 import joblib
 import json
 from pathlib import Path
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeRegressor
 
 app = Flask(__name__)
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR / "models"
 
-linear_model = joblib.load(MODEL_DIR / "linear_regression.pkl")
-tree_model = joblib.load(MODEL_DIR / "decision_tree.pkl")
-knn_model = joblib.load(MODEL_DIR / "knn.pkl")
-knn_scaler = joblib.load(MODEL_DIR / "knn_scaler.pkl")
-feature_columns = joblib.load(MODEL_DIR / "feature_columns.pkl")
+
+def _train_models_from_csv():
+    """Train models in memory when pickled artifacts are incompatible with the runtime."""
+    df = pd.read_csv(BASE_DIR / "Housing.csv")
+    features = pd.get_dummies(df.drop("price", axis=1), drop_first=True, dtype=int)
+    target = df["price"]
+    columns = features.columns.tolist()
+
+    x_train, _, y_train, _ = train_test_split(
+        features, target, test_size=0.2, random_state=42
+    )
+
+    lr_model = LinearRegression().fit(x_train, y_train)
+    dt_model = DecisionTreeRegressor(random_state=42).fit(x_train, y_train)
+
+    scaler = StandardScaler()
+    x_train_scaled = scaler.fit_transform(x_train)
+    knn_reg = KNeighborsRegressor(n_neighbors=5).fit(x_train_scaled, y_train)
+
+    return lr_model, dt_model, knn_reg, scaler, columns
+
+
+def _load_models():
+    """Load saved joblib artifacts, falling back to in-memory training on version mismatch."""
+    try:
+        return (
+            joblib.load(MODEL_DIR / "linear_regression.pkl"),
+            joblib.load(MODEL_DIR / "decision_tree.pkl"),
+            joblib.load(MODEL_DIR / "knn.pkl"),
+            joblib.load(MODEL_DIR / "knn_scaler.pkl"),
+            joblib.load(MODEL_DIR / "feature_columns.pkl"),
+        )
+    except (TypeError, ValueError, AttributeError, EOFError, ModuleNotFoundError, OSError) as exc:
+        # Pickled scikit-learn trees can fail across minor releases (e.g. 1.8 -> 1.10 on Vercel).
+        app.logger.warning("Failed to load pickled models (%s); training from Housing.csv.", exc)
+        return _train_models_from_csv()
+
+
+linear_model, tree_model, knn_model, knn_scaler, feature_columns = _load_models()
 
 MODEL_LOOKUP = {
     "Linear Regression": ("linear", linear_model),
