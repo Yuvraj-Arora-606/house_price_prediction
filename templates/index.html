@@ -35,68 +35,59 @@
     </div>
   </header>
 
-  <main class="page-shell">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow">Property Valuation Studio</div>
-        <h1>Estimate the value of your <em>next home.</em></h1>
-        <p class="hero-lead">Enter your property’s dimensions, layout, and amenities below. Switch between three trained machine learning models to get a realistic price estimate in seconds.</p>
-        <div class="hero-stats">
-          <div class="stat-pill">
-            <strong>3</strong>
-            <span>ML Models</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat-pill">
-            <strong>12</strong>
-            <span>Property Inputs</span>
-          </div>
-          <div class="stat-divider" aria-hidden="true"></div>
-          <div class="stat-pill">
-            <strong>545</strong>
-            <span>Dataset Homes</span>
+  <main>
+    <section class="hero-band">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Property Valuation Studio</div>
+          <h1>Estimate the value of your <em>next home.</em></h1>
+          <p class="hero-lead">Enter your property’s dimensions, layout, and amenities below. Switch between three trained machine learning models to get a realistic price estimate in seconds.</p>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong>3</strong>
+              <span>ML Models</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-pill">
+              <strong>12</strong>
+              <span>Property Inputs</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-pill">
+              <strong>545</strong>
+              <span>Dataset Homes</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="showcase-card">
-          <div class="showcase-illustration">
-            <svg viewBox="0 0 360 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="house-svg">
-              <rect width="360" height="190" rx="14" fill="#F4EFE7"/>
-              <circle cx="290" cy="48" r="24" fill="#E9B896" opacity="0.7"/>
-              <path d="M24 156H336" stroke="#D9CFC2" stroke-width="2" stroke-linecap="round"/>
-              <!-- Back wing -->
-              <rect x="196" y="76" width="102" height="80" rx="4" fill="#E2DAD0"/>
-              <path d="M188 78L247 44L306 78H188Z" fill="#32434E"/>
-              <rect x="220" y="96" width="22" height="24" rx="2" fill="#FBF9F6" stroke="#C7BEB2" stroke-width="1.5"/>
-              <rect x="254" y="96" width="22" height="24" rx="2" fill="#FBF9F6" stroke="#C7BEB2" stroke-width="1.5"/>
-              <!-- Main architectural house -->
-              <rect x="64" y="64" width="152" height="92" rx="4" fill="#FFFFFF" stroke="#DDD4C8" stroke-width="1.5"/>
-              <path d="M52 68L140 24L228 68H52Z" fill="#C2593F"/>
-              <rect x="86" y="84" width="32" height="32" rx="3" fill="#EAE4DA" stroke="#D1C7BA" stroke-width="1.5"/>
-              <line x1="102" y1="84" x2="102" y2="116" stroke="#D1C7BA" stroke-width="1.5"/>
-              <rect x="164" y="84" width="32" height="32" rx="3" fill="#EAE4DA" stroke="#D1C7BA" stroke-width="1.5"/>
-              <line x1="180" y1="84" x2="180" y2="116" stroke="#D1C7BA" stroke-width="1.5"/>
-              <rect x="127" y="102" width="26" height="54" rx="3" fill="#1D2932"/>
-              <circle cx="147" cy="130" r="2" fill="#E9B896"/>
-              <!-- Foliage -->
-              <circle cx="44" cy="142" r="14" fill="#5B7D6D" opacity="0.85"/>
-              <circle cx="318" cy="144" r="12" fill="#6E8F7E" opacity="0.8"/>
-            </svg>
-            <span class="showcase-tag">Interactive Valuation</span>
-          </div>
-          <div class="showcase-meta">
-            <div>
-              <span class="meta-kicker">Sample Profile</span>
-              <p class="meta-title">Modern Family Residence</p>
-              <p class="meta-specs">5,400 sq ft · 3 Bed · 2 Bath · AC</p>
+        <div class="hero-visual">
+          <div class="showcase-card">
+            <div class="showcase-illustration">
+              <img
+                src="{{ url_for('static', filename='hero-house.jpg') }}"
+                alt="Sunlit residential home exterior with landscaped porch"
+                class="house-photo"
+                width="960"
+                height="640"
+                fetchpriority="high"
+                decoding="async"
+              >
+              <span class="showcase-tag">Interactive Valuation</span>
             </div>
-            <div class="meta-badge">INR ₹</div>
+            <div class="showcase-meta">
+              <div>
+                <span class="meta-kicker">Sample Profile</span>
+                <p class="meta-title">Modern Family Residence</p>
+                <p class="meta-specs">5,400 sq ft · 3 Bed · 2 Bath · AC</p>
+              </div>
+              <div class="meta-badge">INR ₹</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="page-shell">
 
     <section class="workspace" id="estimator">
       <div class="section-header">
@@ -401,12 +392,17 @@
 
       <p class="metrics-note">Lower MAE and RMSE indicate smaller prediction errors. An R² score closer to 1.0 indicates a stronger fit on the test dataset.</p>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <span class="footer-brand">Homescape<span class="brand-dot">.</span></span>
-      <span class="footer-meta">House Price Prediction · Machine Learning Project</span>
+      <span class="footer-meta">
+        House Price Prediction · Machine Learning Project ·
+        <a href="https://commons.wikimedia.org/wiki/File:Modern_house_exterior_with_red_roof_and_landscaped_garden_under_clear_blue_sky.jpg" target="_blank" rel="noopener noreferrer">Photo by Shixart1985</a>
+        (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>)
+      </span>
     </div>
   </footer>
 
